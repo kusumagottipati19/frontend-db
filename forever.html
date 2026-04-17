@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever - Birthday Wishes</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .forever-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .forever-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .forever-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            color: var(--accent-gold);
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 5px 5px 10px #0a0a0a, -5px -5px 10px #2a2a2a;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .forever-story-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 8px 8px 15px #0a0a0a, -8px -8px 15px #2a2a2a;
+            border: 2px solid var(--accent-gold);
+            animation: fadeInUp 1s ease;
+        }
+
+        .forever-title {
+            color: var(--accent-gold);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .forever-content p {
+            color: var(--accent-silver);
+            font-size: 1.15rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInParagraph 0.8s ease forwards;
+        }
+
+        .forever-content p:nth-child(1) { animation-delay: 0.2s; }
+        .forever-content p:nth-child(2) { animation-delay: 0.3s; }
+        .forever-content p:nth-child(3) { animation-delay: 0.4s; }
+        .forever-content p:nth-child(4) { animation-delay: 0.5s; }
+        .forever-content p:nth-child(5) { animation-delay: 0.6s; }
+        .forever-content p:nth-child(6) { animation-delay: 0.7s; }
+        .forever-content p:nth-child(7) { animation-delay: 0.8s; }
+        .forever-content p:nth-child(8) { animation-delay: 0.9s; }
+        .forever-content p:nth-child(9) { animation-delay: 1s; }
+        .forever-content p:nth-child(10) { animation-delay: 1.1s; }
+        .forever-content p:nth-child(n+11) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInParagraph {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        .section-break {
+            text-align: center;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        .highlight-box {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), transparent);
+            border-left: 4px solid var(--accent-gold);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .signature {
+            text-align: right;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .story-button-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(145deg, var(--accent-gold), #FFA500);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="forever-page">
+        <div class="forever-container">
+            <a href="continuation.html" class="back-button">
+                ← Back to Life After Graduation
+            </a>
+
+            <div class="forever-story-card">
+                <h1 class="forever-title">Forever 💛</h1>
+                
+                <div class="forever-content">
+                    <p>Maybe we are not one of those stories that lasts forever.<br>
+                    Maybe we are just a chapter… a beautiful, painful, unforgettable chapter that life lets us read only once.</p>
+
+                    <p>And that thought breaks my heart in a way I don't know how to explain.</p>
+
+                    <p>Because I always imagined you standing beside me in every version of my future. In every dream. In every plan I was too scared to say out loud. You were never "temporary" in my heart. You were home. You were certainty in a world that never promised any.</p>
+
+                    <p>But life doesn't ask what we want. It simply moves.<br>
+                    And sometimes it takes the people we love in different directions.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <p>If we are not meant to stay forever… then I promise you this with everything in me:</p>
+
+                    <div class="highlight-box">
+                        <p style="margin: 0;"><strong>I will never let the world turn you into a "once upon a time."</strong></p>
+                    </div>
+
+                    <p>You will be the quiet ache in my happiest moments.<br>
+                    The smile that appears before the tear falls.<br>
+                    The name my heart whispers when no one is around to hear it.</p>
+
+                    <p>Years from now, when life has changed us and time has placed oceans between who we used to be and who we become… I know there will be a random evening when the sky looks the same as it did when we were together.</p>
+
+                    <p>And my chest will tighten.<br>
+                    Because suddenly I'll miss you all over again like no time has passed at all.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <p>If we are not meant to be forever, then thank you for the piece of forever you gave me while you were here.</p>
+
+                    <p>Thank you for the laughter that healed parts of me you never even knew were broken.<br>
+                    Thank you for being my safe place in a world that never felt safe.<br>
+                    Thank you for making ordinary days feel like something worth remembering.</p>
+
+                    <p>You didn't just walk into my life.<br>
+                    You became a part of my soul.</p>
+
+                    <p>And the cruelest thing about time is that it keeps moving even when our hearts beg it to stop.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <p>So if someday we become strangers with memories…<br>
+                    please know that somewhere in this world there will always be a person silently rooting for you, loving you, missing you, and wishing life gives you every happiness you deserve.</p>
+
+                    <p>Even if I'm no longer the one standing next to you…<br>
+                    a part of me always will be.</p>
+
+                    <div class="highlight-box">
+                        <p style="margin: 0;"><strong>Because losing you from my life will never mean losing you from my heart.</strong></p>
+                    </div>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <p>If we are no longer part of each other's everyday life… if our calls stop, our messages fade, and we slowly become people who once knew everything about each other — I need you to know what that will mean to me.</p>
+
+                    <p>It will feel like losing a home that never had an address.</p>
+
+                    <p>Because you were never just someone in my life. You were the place my heart rested. The person I ran to with good news, bad days, silly thoughts, and silent tears. You became part of my routine, my comfort, my happiness… my normal.</p>
+
+                    <p>And if we aren't together in the future, the world will keep moving — but there will always be a small part of it that feels quieter to me.</p>
+
+                    <p>There will be jokes I'll want to send you but won't.<br>
+                    Stories I'll want to tell you but can't.<br>
+                    Moments where my hand will instinctively reach for my phone… and then slowly pull back when I remember.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <p>If we aren't together, it won't mean you stopped mattering.<br>
+                    It will mean you mattered so much that your absence learned how to echo.</p>
+
+                    <p>I know there will be days when I'll wonder how you are.<br>
+                    If you're eating well. If you're smiling. If someone is taking care of your heart the way I silently hoped to. And I won't ask. I won't disturb your life. I'll just hope… from a distance.</p>
+
+                    <p>And on random nights, when life feels heavy or when something beautiful happens, your name will cross my mind like a reflex. Like breathing. Like muscle memory my heart never unlearned.</p>
+
+                    <p>If we aren't together, please don't think you were just a phase in my life.<br>
+                    You were a turning point. A before and an after.<br>
+                    You changed the way I love, the way I trust, the way I see the world.</p>
+
+                    <div class="highlight-box">
+                        <p style="margin: 0;"><strong>Some people stay in our lives.<br>
+                        Others stay in our souls.</strong></p>
+                    </div>
+
+                    <p>And if life decides we can't stay side by side…<br>
+                    then I promise I will carry you quietly inside me for the rest of my life.</p>
+
+                    <p>Not with regret.<br>
+                    Not with anger.<br>
+                    But with gratitude… and a love that never needed forever to be real.</p>
+
+                    <div class="signature">
+                        Your Chichago 💛
+                    </div>
+                </div>
+
+                <div class="story-button-container">
+                    <a href="continuation.html" class="btn">
+                        ← Return to Life After Graduation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll to top on load
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Continue playing the secret audio
+        let secretAudio = null;
+        let audioStarted = false;
+        let updateInterval = null;
+        
+        function initAudio() {
+            if (audioStarted) {
+                console.log('⚠️ Audio already initialized');
+                return;
+            }
+            
+            console.log('🎵 Initializing audio on Forever page...');
+            console.log('📂 Audio source: /src/Avunanavaa.mp3');
+            
+            // Create audio element
+            secretAudio = new Audio('/src/Avunanavaa.mp3');
+            secretAudio.loop = true;
+            secretAudio.volume = 0.5;
+            secretAudio.preload = 'auto';
+            
+            // Get saved time from session storage
+            const savedTime = parseFloat(sessionStorage.getItem('secretAudioTime') || '0');
+            console.log('⏱️ Saved playback time:', savedTime, 'seconds');
+            
+            // Error handler
+            secretAudio.addEventListener('error', function(e) {
+                console.error('❌ Audio loading error:', secretAudio.error);
+            });
+            
+            // When metadata is loaded, set the time
+            secretAudio.addEventListener('loadedmetadata', function() {
+                console.log('✅ Audio metadata loaded. Duration:', secretAudio.duration, 'seconds');
+                if (savedTime > 0 && savedTime < secretAudio.duration) {
+                    secretAudio.currentTime = savedTime;
+                    console.log('⏩ Set playback position to:', savedTime, 'seconds');
+                }
+            });
+            
+            // When audio can play
+            secretAudio.addEventListener('canplay', function() {
+                console.log('✅ Audio ready to play');
+            });
+            
+            // Attempt to play
+            console.log('▶️ Attempting autoplay...');
+            const playPromise = secretAudio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    console.log('✅ Audio is playing!');
+                    audioStarted = true;
+                    sessionStorage.setItem('secretAudioPlaying', 'true');
+                    
+                    // Start tracking time
+                    startTimeTracking();
+                }).catch(function(error) {
+                    console.log('⚠️ Autoplay prevented:', error.message);
+                    console.log('👆 Click anywhere to start playback');
+                });
+            }
+        }
+        
+        function startTimeTracking() {
+            // Save current time periodically
+            if (updateInterval) clearInterval(updateInterval);
+            
+            updateInterval = setInterval(function() {
+                if (secretAudio && !secretAudio.paused) {
+                    sessionStorage.setItem('secretAudioTime', secretAudio.currentTime.toString());
+                }
+            }, 500); // Update every 500ms for better continuity
+            
+            console.log('⏲️ Started time tracking');
+        }
+        
+        function playAudio() {
+            if (!secretAudio) {
+                console.log('⚠️ Audio not initialized');
+                return;
+            }
+            
+            if (audioStarted) {
+                console.log('⚠️ Audio already playing');
+                return;
+            }
+            
+            console.log('🖱️ User clicked - attempting to play...');
+            const playPromise = secretAudio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    console.log('✅ Audio started!');
+                    audioStarted = true;
+                    sessionStorage.setItem('secretAudioPlaying', 'true');
+                    
+                    // Start tracking
+                    startTimeTracking();
+                    
+                    // Remove listeners
+                    document.removeEventListener('click', playAudio);
+                    document.removeEventListener('touchstart', playAudio);
+                    document.removeEventListener('keydown', playAudio);
+                }).catch(function(error) {
+                    console.log('❌ Play failed:', error.message);
+                });
+            }
+        }
+        
+        // Initialize audio on page load
+        initAudio();
+        
+        // Set up interaction listeners
+        document.addEventListener('click', playAudio);
+        document.addEventListener('touchstart', playAudio);
+        document.addEventListener('keydown', playAudio);
+        
+        // Save state before page unload
+        window.addEventListener('beforeunload', function() {
+            if (secretAudio && !secretAudio.paused) {
+                sessionStorage.setItem('secretAudioTime', secretAudio.currentTime.toString());
+                console.log('💾 Saved on unload:', secretAudio.currentTime);
+            }
+        });
+
+        // Add console art
+        console.log('%c💛 Forever - The Final Chapter', 'color: #FFD700; font-size: 18px; font-weight: bold;');
+        console.log('%cA love that never needed forever to be real...', 'color: #C0C0C0; font-size: 14px;');
+    </script>
+</body>
+</html>
+

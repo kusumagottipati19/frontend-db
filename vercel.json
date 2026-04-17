@@ -1,0 +1,31 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/pic/(.*)",
+      "dest": "/pic/$1"
+    },
+    {
+      "src": "/momdad/(.*)",
+      "dest": "/mom&dad/$1"
+    },
+    {
+      "src": "/siblings/(.*)",
+      "dest": "/siblings/$1"
+    },
+    {
+      "src": "/friends/(.*)",
+      "dest": "/friends/$1"
+    },
+    {
+      "src": "/him/(.*)",
+      "dest": "/him/$1"
+    }
+  ]
+}
+

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life After Graduation - Birthday Wishes</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .continuation-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .continuation-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .continuation-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            color: var(--accent-gold);
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 5px 5px 10px #0a0a0a, -5px -5px 10px #2a2a2a;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .continuation-story-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 8px 8px 15px #0a0a0a, -8px -8px 15px #2a2a2a;
+            border: 2px solid var(--accent-gold);
+            animation: fadeInUp 1s ease;
+        }
+
+        .continuation-title {
+            color: var(--accent-gold);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .continuation-content p {
+            color: var(--accent-silver);
+            font-size: 1.15rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInParagraph 0.8s ease forwards;
+        }
+
+        .continuation-content p:nth-child(1) { animation-delay: 0.2s; }
+        .continuation-content p:nth-child(2) { animation-delay: 0.4s; }
+        .continuation-content p:nth-child(3) { animation-delay: 0.6s; }
+        .continuation-content p:nth-child(4) { animation-delay: 0.8s; }
+        .continuation-content p:nth-child(5) { animation-delay: 1s; }
+        .continuation-content p:nth-child(6) { animation-delay: 1.2s; }
+        .continuation-content p:nth-child(7) { animation-delay: 1.4s; }
+        .continuation-content p:nth-child(8) { animation-delay: 1.6s; }
+        .continuation-content p:nth-child(9) { animation-delay: 1.8s; }
+        .continuation-content p:nth-child(10) { animation-delay: 2s; }
+        .continuation-content p:nth-child(n+11) { animation-delay: 2.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-break {
+            text-align: center;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        .new-chapter-title {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 3rem 0 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), transparent);
+            border-radius: 12px;
+            border-top: 2px solid var(--accent-gold);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .story-button-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .story-button-container .btn {
+            min-width: 220px;
+            text-align: center;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .audio-notice {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(145deg, var(--accent-gold), #FFA500);
+            color: #000;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.7);
+            cursor: pointer;
+            z-index: 10000;
+            animation: pulse 1.5s infinite;
+            display: none;
+            border: 3px solid #fff;
+        }
+
+        .audio-notice.show {
+            display: block;
+        }
+
+        .audio-notice:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.9);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: translateX(-50%) scale(1);
+                box-shadow: 0 8px 30px rgba(255, 215, 0, 0.7);
+            }
+            50% { 
+                transform: translateX(-50%) scale(1.08);
+                box-shadow: 0 12px 40px rgba(255, 215, 0, 1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="continuation-page">
+        <div class="continuation-container">
+            <a href="index.html#secret" class="back-button">
+                ← Back to Secret Section
+            </a>
+
+            <!-- Audio notice for blocked autoplay -->
+            <div id="audioNotice" class="audio-notice">
+                🎵 CLICK HERE TO PLAY MUSIC 🎵
+            </div>
+
+            <div class="continuation-story-card">
+                <h1 class="continuation-title">Life After Graduation</h1>
+                
+                <div class="continuation-content">
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <h2 class="new-chapter-title">The Empty Space</h2>
+
+                    <p>And then… graduation ended.</p>
+
+                    <p>The day everyone had been waiting for arrived. The day we threw our caps in the air, took pictures, celebrated the end of one chapter and the beginning of another. Everyone was excited. Everyone was ready for what came next.</p>
+
+                    <p>But no one told me how hard it would be to say goodbye to the person who had become my entire world.</p>
+
+                    <p class="story-highlight">We promised to stay in touch.<br>
+                    We said distance wouldn't change anything.<br>
+                    We believed that what we had was strong enough to survive anything.</p>
+
+                    <p>And then life happened.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <h2 class="new-chapter-title">A New City, A New Confusion</h2>
+
+                    <p>I moved to a new city. New job. New people. New opportunities. Everything was supposed to feel like a fresh start, like the beginning of something exciting.</p>
+
+                    <p>But instead, it felt… empty.</p>
+
+                    <p class="story-emphasis">Because for the first time in years, you weren't there.</p>
+
+                    <p>I would walk into my new workplace and look around, expecting to see a familiar face. But there was none.</p>
+
+                    <p>I would have a bad day and reach for my phone, ready to vent to the one person who always understood. But then I'd remember — you were miles away, living your own life, building your own future.</p>
+
+                    <p>The city was crowded, but I felt alone.</p>
+
+                    <p class="story-highlight">I had everything I thought I wanted — independence, a career, a life of my own.<br>
+                    But I didn't have you.<br>
+                    And somehow, that made everything feel incomplete.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <h2 class="new-chapter-title">The Weight of Missing Someone</h2>
+
+                    <p>People don't talk about this part. They don't tell you how hard it is to adjust to life without someone who was always just… there.</p>
+
+                    <p>They don't tell you that you'll see something funny and instinctively turn to share it with them — only to realize they're not beside you anymore.</p>
+
+                    <p>They don't tell you that late nights will feel quieter. That food will taste a little less exciting. That achievements will feel less meaningful when you can't celebrate them together.</p>
+
+                    <p class="story-emphasis">They don't tell you that missing someone isn't always loud and dramatic.<br>
+                    Sometimes, it's just a quiet ache that sits in your chest and refuses to leave.</p>
+
+                    <p>I tried to adjust. I made new friends. I threw myself into work. I told myself that this was normal, that everyone goes through this, that time would make it easier.</p>
+
+                    <p>But the truth was — I missed you. Every single day.</p>
+
+                    <p>I missed the stupid jokes. The random 2 AM messages. The way you always knew when something was wrong even when I said I was fine.</p>
+
+                    <p class="story-highlight">I missed having someone who just… got me.</p>
+
+                    <div class="section-break">✦ ✦ ✦</div>
+
+                    <h2 class="new-chapter-title">The Confusion of Moving Forward</h2>
+
+                    <p>The hardest part? Trying to figure out where you fit in my new life.</p>
+
+                    <p>We still talked. We still texted. But it wasn't the same. Our lives were moving in different directions. You had your own struggles, your own routine, your own new circle.</p>
+
+                    <p>And I had mine.</p>
+
+                    <p>I found myself wondering — is this how it ends? Not with a fight or a fallout, but just… distance? Just life pulling people in different directions until they slowly drift apart?</p>
+
+                    <p class="story-emphasis">I didn't want that.<br>
+                    I refused to let that happen.</p>
+
+                    <p>Because you weren't just a chapter in my story. You were the reason that chapter mattered in the first place.</p>
+
+                    <p>And even though we were in different cities, living different lives, facing different challenges — one thing remained the same:</p>
+
+                    <p class="story-final">You were still my safe place.<br>
+                    You were still my best friend.<br>
+                    You were still my whole world. 💛<br><br>
+                    And no amount of distance could ever change that.</p>
+                </div>
+
+                <div class="story-button-container" style="margin-top: 4rem; text-align: center;">
+                    <a href="index.html#secret" class="btn btn-primary" style="display: inline-block; margin: 0.5rem;">
+                        ← Return to Secret Section
+                    </a>
+                    <a href="forever.html" class="btn btn-story-next" style="display: inline-block; margin: 0.5rem;">
+                        Forever →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll to top on load
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Continue playing the secret audio
+        let secretAudio = null;
+        let audioStarted = false;
+        let updateInterval = null;
+        
+        function initAudio() {
+            if (audioStarted) {
+                console.log('⚠️ Audio already initialized');
+                return;
+            }
+            
+            console.log('🎵 Initializing audio on Continuation page...');
+            console.log('📂 Audio source: /src/Avunanavaa.mp3');
+            
+            // Create audio element
+            secretAudio = new Audio('/src/Avunanavaa.mp3');
+            secretAudio.loop = true;
+            secretAudio.volume = 0.5;
+            secretAudio.preload = 'auto';
+            
+            // Get saved time from session storage
+            const savedTime = parseFloat(sessionStorage.getItem('secretAudioTime') || '0');
+            console.log('⏱️ Saved playback time:', savedTime, 'seconds');
+            
+            // Error handler
+            secretAudio.addEventListener('error', function(e) {
+                console.error('❌ Audio loading error:', secretAudio.error);
+            });
+            
+            // When metadata is loaded, set the time
+            secretAudio.addEventListener('loadedmetadata', function() {
+                console.log('✅ Audio metadata loaded. Duration:', secretAudio.duration, 'seconds');
+                if (savedTime > 0 && savedTime < secretAudio.duration) {
+                    secretAudio.currentTime = savedTime;
+                    console.log('⏩ Set playback position to:', savedTime, 'seconds');
+                }
+            });
+            
+            // When audio can play
+            secretAudio.addEventListener('canplay', function() {
+                console.log('✅ Audio ready to play');
+            });
+            
+            // Attempt to play
+            console.log('▶️ Attempting autoplay...');
+            const playPromise = secretAudio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    console.log('✅ Audio is playing!');
+                    audioStarted = true;
+                    sessionStorage.setItem('secretAudioPlaying', 'true');
+                    
+                    // Hide the click notice
+                    const notice = document.getElementById('audioNotice');
+                    if (notice) notice.classList.remove('show');
+                    
+                    // Start tracking time
+                    startTimeTracking();
+                }).catch(function(error) {
+                    console.log('⚠️ Autoplay prevented:', error.message);
+                    console.log('👆 Click anywhere or use the button to start playback');
+                    
+                    // Show the click notice
+                    const notice = document.getElementById('audioNotice');
+                    if (notice) {
+                        notice.classList.add('show');
+                        console.log('🔔 Audio notice displayed');
+                    }
+                });
+            }
+        }
+        
+        function startTimeTracking() {
+            // Save current time periodically
+            if (updateInterval) clearInterval(updateInterval);
+            
+            updateInterval = setInterval(function() {
+                if (secretAudio && !secretAudio.paused) {
+                    sessionStorage.setItem('secretAudioTime', secretAudio.currentTime.toString());
+                }
+            }, 500); // Update every 500ms for better continuity
+            
+            console.log('⏲️ Started time tracking');
+        }
+        
+        function playAudio() {
+            if (!secretAudio) {
+                console.log('⚠️ Audio not initialized');
+                return;
+            }
+            
+            if (audioStarted) {
+                console.log('⚠️ Audio already playing');
+                return;
+            }
+            
+            console.log('🖱️ User clicked - attempting to play...');
+            const playPromise = secretAudio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    console.log('✅ Audio started!');
+                    audioStarted = true;
+                    sessionStorage.setItem('secretAudioPlaying', 'true');
+                    
+                    // Hide notice
+                    const notice = document.getElementById('audioNotice');
+                    if (notice) notice.classList.remove('show');
+                    
+                    // Start tracking
+                    startTimeTracking();
+                    
+                    // Remove listeners
+                    document.removeEventListener('click', playAudio);
+                    document.removeEventListener('touchstart', playAudio);
+                    document.removeEventListener('keydown', playAudio);
+                }).catch(function(error) {
+                    console.log('❌ Play failed:', error.message);
+                });
+            }
+        }
+        
+        // Initialize audio on page load
+        initAudio();
+        
+        // Set up interaction listeners
+        document.addEventListener('click', playAudio);
+        document.addEventListener('touchstart', playAudio);
+        document.addEventListener('keydown', playAudio);
+        
+        // Handle Forever link
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href="forever.html"]');
+            if (link) {
+                console.log('🔗 Navigating to Forever page...');
+                sessionStorage.setItem('secretAudioPlaying', 'true');
+                if (secretAudio && !secretAudio.paused) {
+                    sessionStorage.setItem('secretAudioTime', secretAudio.currentTime.toString());
+                    console.log('💾 Saved time:', secretAudio.currentTime);
+                }
+            }
+        });
+        
+        // Save state before page unload
+        window.addEventListener('beforeunload', function() {
+            if (secretAudio && !secretAudio.paused) {
+                sessionStorage.setItem('secretAudioTime', secretAudio.currentTime.toString());
+                console.log('💾 Saved on unload:', secretAudio.currentTime);
+            }
+        });
+
+        // Add console art
+        console.log('%c💛 Life After Graduation Page', 'color: #FFD700; font-size: 18px; font-weight: bold;');
+        console.log('%cThe story continues...', 'color: #C0C0C0; font-size: 14px;');
+    </script>
+</body>
+</html>
+
